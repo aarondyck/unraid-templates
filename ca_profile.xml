@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Unraid templates by Aaron Dyck, for Smart Transcode. Support: https://github.com/aarondyck/smarttranscode/issues</Profile>
+  <Icon>https://raw.githubusercontent.com/aarondyck/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://smart-transcode.aarondyck.ca</WebPage>
+</CommunityApplications>

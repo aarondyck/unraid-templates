@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>smart-transcode</Name>
+  <Repository>aarondyck/smart-transcode:latest</Repository>
+  <Registry>https://hub.docker.com/r/aarondyck/smart-transcode</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/aarondyck/smarttranscode/issues</Support>
+  <Project>https://smart-transcode.aarondyck.ca</Project>
+  <Overview>Converts a media library to HEVC and reworks audio tracks, with a web UI. Uses the CPU, or an Intel, AMD or NVIDIA GPU. Every result is verified before it replaces the original.
+Intel/AMD: set "GPU device" to /dev/dri. NVIDIA: install the Nvidia Driver plugin, turn on Advanced View, add --runtime=nvidia to Extra Parameters and set "NVIDIA devices" to all.</Overview>
+  <Category>MediaApp:Video Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/aarondyck/unraid-templates/main/templates/smart-transcode.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/aarondyck/unraid-templates/main/icon.png</Icon>
+  <ExtraParams/>
+  <Config Name="Web UI port" Target="8080" Default="8080" Mode="tcp" Description="Port for the web page." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/smart-transcode" Mode="rw" Description="Database, logs and settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/smart-transcode</Config>
+  <Config Name="Media" Target="/media" Default="/mnt/user/media" Mode="rw" Description="Your media share. Add root folders in the app under /media." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns your media (Unraid: nobody)." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns your media (Unraid: users)." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="000" Mode="" Description="Permissions of new files." Type="Variable" Display="advanced" Required="false" Mask="false">000</Config>
+  <Config Name="Allowed hostnames" Target="SMART_TRANSCODE_ALLOWED_HOSTS" Default="" Mode="" Description="Names you open the page by, comma-separated (e.g. tower,tower.local). IP addresses always work." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="GPU device" Target="" Default="" Mode="" Description="Intel/AMD only: /dev/dri. Leave empty otherwise." Type="Device" Display="always" Required="false" Mask="false"/>
+  <Config Name="VA-API render node" Target="SMART_TRANSCODE_VAAPI_DEVICE" Default="/dev/dri/renderD128" Mode="" Description="Intel/AMD: change only with more than one GPU." Type="Variable" Display="advanced" Required="false" Mask="false">/dev/dri/renderD128</Config>
+  <Config Name="NVIDIA devices" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode="" Description="NVIDIA only: all, or a GPU UUID." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="NVIDIA capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,video,utility" Mode="" Description="NVIDIA only: must include video." Type="Variable" Display="advanced" Required="false" Mask="false">compute,video,utility</Config>
+</Container>
